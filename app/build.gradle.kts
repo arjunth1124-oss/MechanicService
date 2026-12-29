@@ -16,10 +16,14 @@ android {
         versionCode = 1
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // AdMob TEST IDs from Google. Replace with real IDs only for the Play Store release.
+        manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+        buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/9214589741\"")
     }
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.8"
@@ -47,4 +51,8 @@ dependencies {
 
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+
+        implementation("androidx.navigation:navigation-compose:2.8.0") // Use latest stable version
+    // Google Mobile Ads (AdMob)
+    implementation("com.google.android.gms:play-services-ads:25.5.0")
 }
