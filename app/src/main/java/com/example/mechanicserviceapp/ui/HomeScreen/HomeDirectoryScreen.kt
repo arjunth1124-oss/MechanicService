@@ -14,6 +14,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mechanicserviceapp.data.MechanicDto
+import com.example.mechanicserviceapp.BuildConfig
+import com.example.mechanicserviceapp.ui.ads.AdBanner
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -27,7 +29,12 @@ fun HomeDirectoryScreen(
     Scaffold(
         topBar = {
             TopAppBar(title = { Text("Mechanic Directory") })
+        },
+        bottomBar = {
+            // MS-1: banner ad pinned to the bottom, never covers the mechanic list
+            AdBanner(adUnitId = BuildConfig.BANNER_AD_UNIT_ID)
         }
+
     ) { paddingValues ->
         Column(
             modifier = Modifier
